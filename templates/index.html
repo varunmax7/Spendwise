@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Smart Expense Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph-fill ph-wallet"></i>
+                <span>SpendWise</span>
+            </div>
+            <nav>
+                <a href="#" class="active"><i class="ph ph-squares-four"></i> Dashboard</a>
+                <a href="#"><i class="ph ph-chart-line-up"></i> Analytics</a>
+                <a href="#"><i class="ph ph-target"></i> Budgets</a>
+                <a href="#"><i class="ph ph-gear"></i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">V</div>
+                <div class="user-info">
+                    <span class="name">Varun</span>
+                    <span class="plan">Premium Plan</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="greeting">
+                    <h2 id="view-title">Dashboard</h2>
+                    <p id="view-subtitle">Welcome back, Varun! Here's what's happening with your money.</p>
+                </div>
+                <div class="actions">
+                    <button class="icon-btn"><i class="ph ph-bell"></i></button>
+                    <button class="icon-btn"><i class="ph ph-magnifying-glass"></i></button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view-content active">
+                <div class="dashboard-grid">
+                    <!-- Main Spending Card -->
+                    <section class="card quick-add">
+                        <div class="card-header">
+                            <h3><i class="ph ph-lightning"></i> Quick Add</h3>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="text" id="expense-input" placeholder="e.g., '50 for sushi' or 'rent 1200'" autocomplete="off">
+                            <button id="add-btn"><i class="ph ph-plus-bold"></i></button>
+                        </div>
+                        <p class="hint">Our AI will categorize it automatically.</p>
+                    </section>
+    
+                    <!-- Stats Row -->
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="ph ph-calendar-check"></i></div>
+                            <div class="stat-info">
+                                <span class="label">Today's Spending</span>
+                                <span class="value" id="today-spent">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pink"><i class="ph ph-trend-up"></i></div>
+                            <div class="stat-info">
+                                <span class="label">Monthly Total</span>
+                                <span class="value" id="month-spent">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- Budget Card -->
+                    <section class="card budget-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-target"></i> Monthly Budget</h3>
+                            <span class="budget-limit" id="budget-limit-text">$2,000</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="budget-progress"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span id="budget-spent-percent">0% used</span>
+                            <span id="budget-remaining">$2,000 left</span>
+                        </div>
+                    </section>
+    
+                    <!-- Analytics Summary -->
+                    <section class="card analytics-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-chart-pie-slice"></i> Category Breakdown</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </section>
+    
+                    <!-- Activity List -->
+                    <section class="card history-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-clock-counter-clockwise"></i> Recent Activity</h3>
+                            <button class="text-link">View All</button>
+                        </div>
+                        <div id="expense-list" class="expense-list">
+                            <div class="empty-state">No transactions yet.</div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="view-analytics" class="view-content">
+                <div class="analytics-layout">
+                    <section class="card full-chart">
+                        <div class="card-header">
+                            <h3><i class="ph ph-chart-line-up"></i> Spending Trends</h3>
+                        </div>
+                        <div class="large-chart-container">
+                            <canvas id="trendsChart"></canvas>
+                        </div>
+                    </section>
+                    <div class="analytics-grid">
+                        <section class="card">
+                            <h3>Top Category</h3>
+                            <div class="top-stat" id="top-category-name">Shopping</div>
+                        </section>
+                        <section class="card">
+                            <h3>Daily Average</h3>
+                            <div class="top-stat" id="daily-avg-value">$42.50</div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budgets View -->
+            <div id="view-budgets" class="view-content">
+                <section class="card budget-settings">
+                    <div class="card-header">
+                        <h3><i class="ph ph-sliders"></i> Adjust Budgets</h3>
+                    </div>
+                    <div class="settings-group">
+                        <label>Monthly Budget Limit ($)</label>
+                        <input type="number" id="monthly-budget-input" value="2000">
+                    </div>
+                    <div class="settings-group">
+                        <label>Daily Target Spending ($)</label>
+                        <input type="number" id="daily-budget-input" value="50">
+                    </div>
+                    <button class="primary-btn" id="save-budget-btn">Update Budgets</button>
+                </section>
+            </div>
+
+            <!-- Settings View -->
+            <div id="view-settings" class="view-content">
+                <div class="settings-layout">
+                    <section class="card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-user-circle"></i> Profile Settings</h3>
+                        </div>
+                        <div class="settings-group">
+                            <label>Display Name</label>
+                            <input type="text" id="user-name-input" value="Varun">
+                        </div>
+                        <div class="settings-group">
+                            <label>Preferred Currency</label>
+                            <select id="currency-select">
+                                <option value="$">USD ($)</option>
+                                <option value="₹">INR (₹)</option>
+                                <option value="€">EUR (€)</option>
+                                <option value="£">GBP (£)</option>
+                            </select>
+                        </div>
+                        <button class="primary-btn" id="save-settings-btn">Save Profile</button>
+                    </section>
+
+                    <section class="card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-paint-brush"></i> Appearance</h3>
+                        </div>
+                        <div class="settings-group">
+                            <label>Theme</label>
+                            <div class="theme-toggle">
+                                <button class="theme-btn active" data-theme="dark">Dark</button>
+                                <button class="theme-btn" data-theme="light">Light</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card danger-zone">
+                        <div class="card-header">
+                            <h3><i class="ph ph-warning-octagon"></i> Danger Zone</h3>
+                        </div>
+                        <p>Once you delete your data, there is no going back. Please be certain.</p>
+                        <button class="danger-btn" id="reset-data-btn">Reset All Transactions</button>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals or overlays could go here -->
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

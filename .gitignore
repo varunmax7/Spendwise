@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+ENV/
+.env
+.DS_Store
+*.json
+!README.md
+!requirements.txt
+!static/
+!templates/
+!app.py
